@@ -1,0 +1,28 @@
+[package]
+name = "google-docs-desktop"
+version = "1.0.0"
+description = "Desktop application for centralized work with Google Docs"
+authors = ["you"]
+license = ""
+repository = ""
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
+
+[dependencies]
+tauri = { version = "1.5", features = ["shell-open"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[features]
+# This feature is used for production builds or when `devPath` points to the filesystem
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+# Оптимизация для релизной сборки
+strip = true
+opt-level = "s"  # Оптимизация размера
+lto = true       # Link-time optimization
